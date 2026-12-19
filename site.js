@@ -364,7 +364,11 @@ function pageStops(){
     const start = page.matches('.overview') ? top(page) : top(page) - head
     stops.push(start)
     const bottom = top(page) + page.offsetHeight
-    const rows = [...page.querySelectorAll('#visitorGrid > *, #records > *, #story .plates, #insight, #credits, .pair > *')]
+    if(page.matches('#visitors, #archive')){
+      stops.push(Math.max(start,bottom-innerHeight))
+      continue
+    }
+    const rows = [...page.querySelectorAll('#story .plates, #insight, #credits, .pair > *')]
       .filter(node=>node.offsetHeight)
       .map(node=>top(node)-head-16)
       .sort((a,b)=>a-b)
@@ -408,6 +412,20 @@ function turnPage(direction){
 window.addEventListener('wheel',event=>{
   if(event.ctrlKey || event.metaKey || event.shiftKey || !event.cancelable ||
      Math.abs(event.deltaY)<=Math.abs(event.deltaX) || $('dialog').open || $('header').classList.contains('open')) return
+  if(!pageFrame){
+    const head = $('header').offsetHeight
+    for(const section of document.querySelectorAll('#visitors, #archive')){
+      const {top,bottom} = section.getBoundingClientRect()
+      const inside = event.deltaY>0
+        ? top<=head+4 && bottom>innerHeight+4
+        : top<head-4 && bottom>head+4
+      if(inside){
+        consumed=false
+        wheelDistance=0
+        return
+      }
+    }
+  }
   event.preventDefault()
   const now = performance.now()
   if(now-wheelTime>150){
