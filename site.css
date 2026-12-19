@@ -159,3 +159,13 @@ h5{font-size:17px;font-weight:400;margin:0}
 #detail a,#story a,#credits a{text-decoration:underline;text-underline-offset:4px}
 #records a:hover{text-decoration:underline}
 @media(max-width:800px){#strip button{flex-basis:30%}#strip img{aspect-ratio:1}}
+dialog,.open .links{overscroll-behavior:contain}
+@media(min-width:801px){
+  .overview{min-height:50svh;align-items:center;padding-top:9vh}
+  #strip{min-height:50svh;align-content:center;padding-bottom:5vh}
+  #strip img{aspect-ratio:1.9;max-height:35svh}
+  article{min-height:calc(100svh - 74px);padding-block:4vh}
+  #about img{max-height:75vh;object-fit:contain}
+  #field .plates{margin:2vh 0}
+  #field .plate img{height:44vh}
+}

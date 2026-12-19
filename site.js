@@ -352,3 +352,76 @@ $('#credits').innerHTML=flowers.map(({author,slug,license},i)=>
 
 
 
+
+/* Recalculate after filtering, resizing or changing chapters. */
+function pageStops(){
+  const head = $('header').offsetHeight
+  const limit = document.documentElement.scrollHeight - innerHeight
+  const stops = [0]
+  const top = element => Math.round(element.getBoundingClientRect().top + scrollY)
+  const pages = [$('.overview'), ...document.querySelectorAll('main article')]
+  for(const page of pages){
+    const start = page.matches('.overview') ? top(page) : top(page) - head
+    stops.push(start)
+    const bottom = top(page) + page.offsetHeight
+    const rows = [...page.querySelectorAll('#visitorGrid > *, #records > *, #story .plates, #insight, #credits, .pair > *')]
+      .filter(node=>node.offsetHeight)
+      .map(node=>top(node)-head-16)
+      .sort((a,b)=>a-b)
+    let position = start
+    while(bottom - position > innerHeight + 20){
+      const stride = innerHeight - head - 32
+      const remaining = bottom - head - position
+      const next = position + Math.min(stride, Math.ceil(remaining / Math.ceil(remaining / stride)))
+      const row = rows.findLast(y=>y<=position+stride && y>position+innerHeight*.42 && y<=bottom-head-innerHeight*.38)
+      position = row ?? next
+      if(position<=stops.at(-1)) break
+      stops.push(position)
+    }
+  }
+  return [...new Set(stops.map(y=>Math.min(limit,y)))]
+}
+
+let pageFrame = 0
+let wheelTime = 0
+let wheelDistance = 0
+let consumed = false
+function cancelPage(){
+  cancelAnimationFrame(pageFrame)
+  pageFrame = 0
+}
+function turnPage(direction){
+  const stops = pageStops()
+  const start = scrollY
+  const end = direction>0 ? stops.find(y=>y>start+4) : stops.findLast(y=>y<start-4)
+  if(end===undefined) return
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650
+  const begin = performance.now()
+  function tick(now){
+    const t = duration ? Math.max(0,Math.min(1,(now-begin)/duration)) : 1
+    const eased = t*t*t*(10+t*(6*t-15))
+    window.scrollTo({top:start+(end-start)*eased,behavior:'instant'})
+    pageFrame = t<1 ? requestAnimationFrame(tick) : 0
+  }
+  tick(begin)
+}
+window.addEventListener('wheel',event=>{
+  if(event.ctrlKey || event.metaKey || event.shiftKey || !event.cancelable ||
+     Math.abs(event.deltaY)<=Math.abs(event.deltaX) || $('dialog').open || $('header').classList.contains('open')) return
+  event.preventDefault()
+  const now = performance.now()
+  if(now-wheelTime>150){
+    consumed=false
+    wheelDistance=0
+  }
+  wheelTime=now
+  if(consumed || pageFrame) return
+  wheelDistance+=event.deltaY*(event.deltaMode===0?1:40)
+  if(Math.abs(wheelDistance)<12) return
+  consumed=true
+  turnPage(Math.sign(wheelDistance))
+},{passive:false})
+for(const event of ['pointerdown','touchstart','keydown','resize','hashchange']){
+  window.addEventListener(event,cancelPage,{passive:true})
+}
+
