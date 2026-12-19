@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花园的其他访客 · The Other Visitors of the Garden</title>
+<link rel="stylesheet" href="site.css">
+<body id="home">
+<header><a href="#home" class="logo">P / P</a>
+<button id="menu" aria-expanded="false" aria-label="导航 Menu">☰</button><div class="links"><a href="#hall">展览<span lang="en">Exhibition</span></a><a href="#sites">场地<span lang="en">Sites</span></a><a href="#visitors">访客<span lang="en">Visitors</span></a><a href="#lab">种植<span lang="en">Planting</span></a><a href="#archive">数字档案<span lang="en">Archive</span></a><a href="#about">关于<span lang="en">About</span></a></div></header>
+<main>
+<div class="hero">
+<h1>The Other Visitors of the Garden</h1>
+<div class="cover"><img id="coverImage" src="london.jpg" alt="花园作品"></div>
+<div class="caption"><span id="credit" aria-live="polite"></span>
+<div><button id="previous" aria-label="上一幅">←</button> <span id="counter"></span> <button id="next" aria-label="下一幅">→</button></div></div>
+<div class="overview"><div class="intro"><div>Alexandra Daisy Ginsberg<br><i>Pollinator Pathmaker</i>　2021–</div>
+<div><strong>花园的其他访客</strong><p>为授粉者设计的花园</p></div></div>
+<div class="question">当授粉者的需求进入设计过程，植物的选择、花期的安排和花园的布局会怎样改变？<br><a class="enter" href="#hall">进入展览</a></div></div><div id="strip"></div>
+</div>
+
+<article id="hall">
+<div class="tabs" id="chapters"></div>
+<div id="story"></div>
+</article>
+<article id="sites"><h4>Garden Editions</h4><strong>展览场地</strong><div class="tabs" id="cities"></div><div class="pair" id="field"></div><a class="enter" href="#visitors">访客档案 / Visitors</a></article>
+<article id="visitors"><h4>Visitors</h4><strong>访客档案</strong>
+<div class="tabs" id="families"></div><div id="visitorGrid"></div>
+<a class="enter" href="#lab">种植实验 / Planting lab</a></article>
+<article id="lab">
+<h4>Planting Lab</h4>
+<strong>种植实验</strong>
+<p>先选花圃，再选植物。<span lang="en">Select a bed, then a plant.</span></p>
+<div class="pair"><div id="beds"></div><div><div id="choices"></div><p id="result" aria-live="polite"></p><div id="months"></div>
+<button id="reset">重置 Reset</button>　<button id="save">保存海报 Save poster</button></div></div>
+<div id="insight"></div><p class="note">策展示意 · 月份为教学预设。柱高代表开花的种植格数量，实际花期随地区而变。<span lang="en">Bars show beds in bloom using illustrative months. Local flowering dates vary.</span></p><details><summary>花卉摄影 / Photo credits</summary><p id="credits"></p></details>
+</article>
+<article id="archive">
+<h4>Garden <i>Archive</i></h4><strong>数字档案</strong>
+<div class="tabs" id="filters"></div><input type="search" id="search" aria-label="检索档案 Search" placeholder="检索全部资料 / Search the archive"><p id="total" aria-live="polite"></p><div id="records"></div>
+</article>
+<article id="about"><img src="berlin.jpg" alt="柏林 Berlin · Sabine Bungert"><div>
+<h4>About</h4><strong>关于展览</strong>
+<p>《花园的其他访客》以 Alexandra Daisy Ginsberg 的《Pollinator Pathmaker》（2021 年起）为线索，讨论花园设计中谁的需要被写进算法。<span lang="en">The Other Visitors of the Garden examines whose needs shape the algorithm behind Alexandra Daisy Ginsberg’s Pollinator Pathmaker (2021–ongoing).</span></p>
+<p>课程主题 · 后人类与未来伦理<span lang="en">Course theme · Post-human Ethics & Agency</span></p>
+<p>图像来源 · 艺术家项目页及谭彬《国际人工智能艺术全景》导论，第 77、78、79、81 页。调色和种植实验为课程演示。<span lang="en">Images from the artist’s project page and Tan Bin’s Global Overview of AI Art, introduction, pp. 77–79 and 81. The colour and planting tools are classroom demonstrations.</span></p>
+<a href="#archive">档案 Archive</a>　<a href="#home">首页 Home</a></div></article></main>
+<dialog><button id="close">关闭 Close ×</button><div id="detail"></div></dialog>
+<script src="flowers.js"></script><script src="visitors.js"></script><script src="site.js"></script></html>
+
